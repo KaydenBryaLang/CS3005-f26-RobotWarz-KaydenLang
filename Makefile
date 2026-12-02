@@ -8,6 +8,12 @@ all: test_robot
 RobotBase.o: RobotBase.cpp RobotBase.h
 	$(CXX) $(CXXFLAGS) -c RobotBase.cpp
 
+Arena.o: Arena.cpp Arena.h
+	$(CXX) $(CXXFLAGS) -c Arena.cpp
+
+Arena: Arena.o RobotBase.o
+	$(CXX) $(CXXFLAGS) testArena.cpp Arena.o RobotBase.o -ldl -o Arena
+
 test_robot: test_robot.cpp RobotBase.o
 	$(CXX) $(CXXFLAGS) test_robot.cpp RobotBase.o -ldl -o test_robot
 

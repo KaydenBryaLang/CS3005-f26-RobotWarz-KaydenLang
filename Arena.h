@@ -1,13 +1,15 @@
 #pragma once
 #include <string>
 #include <vector>
+#include "RobotBase.h"
 
 class Arena
 {
-Private:
+private:
 int m_board_row_max;
 int m_board_col_max;
 int m_rounds;
+int m_round;
 double m_sleepinterval;
 bool m_active;
 int m_flames;
@@ -17,14 +19,18 @@ int m_mounds;
 std::vector<RobotBase> RobotBay;
 std::vector<std::vector<std::string>> m_grid;
 
-Public:
+public:
 Arena(int rows, int cols, int rounds, double sleepinterval, int flames, int pits, int mounds);
 int getNumRows();
 int getNumCols();
-void addRobot(RobotBase robot);
+void addRobot(RobotBase* robot);
+RobotBase* load_robot(const std::string& shared_lib, void* &handle); 
 void robotCompiler();
 int gameloop();
-
+void printState();
+void printRound();
+bool checkSurvivors();
+bool checkSurvivor(RobotBase* robot);
 
 
 
