@@ -136,10 +136,10 @@ for (const auto& entry : std::filesystem::directory_iterator(dirPath))
 	std::string compile_cmd = "g++ -shared -fPIC -o " + shared_lib + " " + filename + " RobotBase.o -I. -std=c++20";
 	std::cout << "Compiling " << filename << " to " << shared_lib << "...\n";
 
-	/*if(!entry.is_regular_file()) 
+	if(!entry.is_regular_file()) 
 	{
 	std::cout << entry.path().filename() << "\n";
-	}*/
+	}
 	
 	//if(filename.rfind("Robot_", 0) == 0 && path.ext
 
