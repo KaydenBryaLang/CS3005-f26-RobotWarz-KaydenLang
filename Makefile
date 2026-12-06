@@ -5,8 +5,11 @@ CXXFLAGS = -std=c++20 -Wall -Wextra -pedantic
 # Targets
 all: test_robot Arena
 
+
+
 RobotBase.o: RobotBase.cpp RobotBase.h
-	$(CXX) $(CXXFLAGS) -c RobotBase.cpp
+	g++ -std=c++20 -Wall -Wextra -pedantic -fPIC -I. -c RobotBase.cpp -o RobotBase.o
+	#$(CXX) $(CXXFLAGS) -c RobotBase.cpp
 
 Arena.o: Arena.cpp Arena.h
 	$(CXX) $(CXXFLAGS) -c Arena.cpp
