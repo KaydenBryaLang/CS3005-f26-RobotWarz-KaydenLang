@@ -38,7 +38,15 @@ void getRadarResults(std::vector<RadarObj>& results, int dir, RobotBase* robot);
 bool indexValid(int row, int col);
 void addSight(std::vector<RadarObj>& result, int row, int col);
 void itLineSight(std::vector<RadarObj>& results, int row, int col, int xit, int yit);
-
+void flameBath(RobotBase* robot, int row, int col);
+void addSightR(std::vector<RadarObj>& result, int row, int col);
+double magx(int x,int y);
+double magy(int x,int y);
+void trueAmerican(RobotBase* robot, int row, int col);
+void itLineSightR(std::vector<RadarObj>& results, double row, double col, double xit, double yit);
+void justGoHam(RobotBase* robot, int row, int col);
+void groundZero(RobotBase* robot, int row, int col);
+void move(RobotBase* robot, int dir, int speed,int id);
 };
 
 
