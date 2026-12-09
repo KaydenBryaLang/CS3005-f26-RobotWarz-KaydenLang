@@ -268,6 +268,7 @@ m_round++;
 
 
 }
+std::cout << "Type break to end the game. Type anything else to continue." << std::endl;
 std::string hi;
 std::cin >>hi;
 if(hi == "break")
@@ -786,22 +787,27 @@ if(indexValid(row,col))
 if(m_grid[row][col][0] == 'R')
 {
 result.push_back(RadarObj('R',row,col));
+std::cout << "Found Robot at (" << row << "," << col << ")" << std::endl;
 }
 else if(m_grid[row][col][0] == 'X')
 {
 result.push_back(RadarObj('X',row,col));
+std::cout << "Found Dead Robot at (" << row << "," << col << ")" << std::endl;
 }
 else if(m_grid[row][col][2] == 'M')
 {
 result.push_back(RadarObj('M',row,col));
+std::cout << "Found Mound at (" << row << "," << col << ")" << std::endl;
 }
 else if(m_grid[row][col][2] == 'F')
 {
 result.push_back(RadarObj('F',row,col));
+std::cout << "Found Flamethrower at (" << row << "," << col << ")" << std::endl;
 }
 else if(m_grid[row][col][2] == 'P')
 {
 result.push_back(RadarObj('P',row,col));
+std::cout << "Found Pit at (" << row << "," << col << ")" << std::endl;
 }
 
 }
@@ -848,6 +854,7 @@ int max = 40;
 int r = rand() % (max - min + 1) + min;
 RobotBay[j]->take_damage((r-(0.1*r*RobotBay[j]->get_armor()))/1);
 RobotBay[j]->reduce_armor(1);
+std::cout << robot->m_name << " dealt " << static_cast<int>(r-(0.1*r*RobotBay[j]->get_armor())) << " damage to " << RobotBay[j]->m_name << std::endl;
 if(!checkSurvivor(RobotBay[j]))
 {
 m_grid[tary][tarx][0] = 'X';
@@ -887,6 +894,7 @@ int max = 60;
 int r = rand() % (max - min + 1) + min;
 RobotBay[j]->take_damage((r-(0.1*r*RobotBay[j]->get_armor()))/1);
 RobotBay[j]->reduce_armor(1);
+std::cout << robot->m_name << " dealt " << static_cast<int>(r-(0.1*r*RobotBay[j]->get_armor())) << " damage to " << RobotBay[j]->m_name << std::endl;
 if(!checkSurvivor(RobotBay[j]))
 {
 m_grid[tary][tarx][0] = 'X';
@@ -950,6 +958,8 @@ int max = 50;
 int r = rand() % (max - min + 1) + min;
 RobotBay[j]->take_damage((r-(0.1*r*RobotBay[j]->get_armor()))/1);
 RobotBay[j]->reduce_armor(1);
+
+std::cout << robot->m_name << " dealt " << static_cast<int>(r-(0.1*r*RobotBay[j]->get_armor())) << " damage to " << RobotBay[j]->m_name << std::endl;
 if(!checkSurvivor(RobotBay[j]))
 {
 m_grid[tary][tarx][0] = 'X';
@@ -993,6 +1003,7 @@ int max = 20;
 int r = rand() % (max - min + 1) + min;
 RobotBay[j]->take_damage((r-(0.1*r*RobotBay[j]->get_armor()))/1);
 RobotBay[j]->reduce_armor(1);
+std::cout << robot->m_name << " dealt " << static_cast<int>(r-(0.1*r*RobotBay[j]->get_armor())) << " damage to " << RobotBay[j]->m_name << std::endl;
 if(!checkSurvivor(RobotBay[j]))
 {
 m_grid[tary][tarx][0] = 'X';
@@ -1032,7 +1043,7 @@ return (y)/(std::sqrt(x*x+y*y));
 
 void Arena::addSightR(std::vector<RadarObj>& result, int row, int col)
 {
-std::cout << "checking for robot at (" << row << "," << col << ")" << std::endl; 
+//std::cout << "checking for robot at (" << row << "," << col << ")" << std::endl; 
 if(indexValid(row,col))
 {
 if(m_grid[row][col][0] == 'R')
